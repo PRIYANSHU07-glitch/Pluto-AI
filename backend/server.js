@@ -24,6 +24,7 @@ function createApp({
   })
 } = {}) {
   const app = express();
+  if (process.env.TRUST_PROXY === '1') app.set('trust proxy', 1);
 
   app.get('/api/health', (_request, response) => {
     response.json({ status: 'ok', service: 'pluto-backend' });
@@ -157,7 +158,8 @@ if (require.main === module) {
           });
       };
       let backupTimer;
-      const server = createApp({ database }).listen(port, '127.0.0.1', () => {
+      const host = process.env.HOST || '127.0.0.1';
+      const server = createApp({ database }).listen(port, host, () => {
         stopScheduler = startScheduler(database);
         runBackup();
         backupTimer = setInterval(runBackup, 24 * 60 * 60 * 1000);

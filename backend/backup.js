@@ -3,7 +3,7 @@ const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const { DEFAULT_DATABASE } = require('./database');
 
-const BACKUP_DIR = path.join(__dirname, 'backups');
+const BACKUP_DIR = process.env.PLUTO_BACKUP_DIR || path.join(__dirname, 'backups');
 const KEEP_BACKUPS = 7;
 
 function backupDatabase({ source = DEFAULT_DATABASE, destinationDir = BACKUP_DIR, now = new Date() } = {}) {

@@ -12,6 +12,20 @@ Pluto AI is a personal assistant for conversations, tasks, reminders, and Englis
 
 The backend listens on your computer only. The SQLite database is created in `backend/data`. Run `npm run backup` inside `backend` for a verified backup; the running server also backs up on startup and every 24 hours. Backups stay in `backend/backups` and are not included in Git.
 
-## Before hosting
+## Railway
 
-Set up HTTPS, persistent storage for the database and backups, a private `GEMINI_API_KEY` environment variable, and a consistent server timezone. The local server configuration is not a public deployment setup.
+Deploy the repository as a Node service with the repository root set to `/`. Use `npm install --prefix backend` for the build command and `node --experimental-sqlite backend/server.js` for the start command. Attach a persistent volume mounted at `/data` and set these service variables:
+
+```text
+HOST=0.0.0.0
+TRUST_PROXY=1
+PLUTO_DATABASE_PATH=/data/pluto.sqlite
+PLUTO_BACKUP_DIR=/data/backups
+GEMINI_API_KEY=<your private key>
+```
+
+Railway supplies `PORT` and HTTPS. Keep the API key in Railway Variables, never in Git. Visiting the service URL opens `/login`; a successful sign-in opens `/workspace`.
+
+## Before public launch
+
+Confirm persistent storage, the server timezone for scheduled reminders, and a backup copy outside the server volume. Test login, tasks, reminders, and Gemini on the hosted URL before sharing it.

@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DEFAULT_DATABASE = path.join(__dirname, 'data', 'pluto.sqlite');
+const DEFAULT_DATABASE = process.env.PLUTO_DATABASE_PATH || path.join(__dirname, 'data', 'pluto.sqlite');
 const SCHEMA_VERSION = 8;
 
 function openDatabase({ filename = DEFAULT_DATABASE } = {}) {
