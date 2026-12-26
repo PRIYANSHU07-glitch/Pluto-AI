@@ -1,0 +1,89 @@
+#remList .reminder-card {
+  display: grid;
+  grid-template-columns: minmax(70px, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+#remList .reminder-card .reminder-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#remList .reminder-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--m);
+  cursor: pointer;
+  padding: 6px;
+}
+#remList .reminder-toggle input {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+#remList .reminder-actions button {
+  width: auto;
+  height: auto;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--b);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--c);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+#remList .reminder-actions svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#remList .reminder-actions button:focus-visible,
+#remList .reminder-toggle input:focus-visible {
+  outline: 2px solid #7197ff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  #remList .reminder-actions button:hover {
+    background: rgba(100, 132, 255, .14);
+    border-color: #7895ed;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(83, 111, 220, .16);
+  }
+  #remList .reminder-actions button[data-a="del"]:hover {
+    color: #df626b;
+    border-color: #df626b;
+    background: rgba(223, 98, 107, .1);
+  }
+}
+@media (max-width: 760px) {
+  #remList .reminder-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px;
+  }
+  #remList .reminder-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #remList .reminder-actions button { transition: none; }
+  #remList .reminder-actions button:hover { transform: none; }
+}

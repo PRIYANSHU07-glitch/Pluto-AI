@@ -1,0 +1,14 @@
+#activity{max-width:1050px;margin-inline:auto;padding-block:32px}
+#activity .vh{margin-bottom:8px;gap:16px}
+#activity .activity-intro{color:var(--m);margin:0 0 24px;line-height:1.6}
+#activityStatus{color:var(--m);font-size:14px;line-height:1.6}
+#activityStatus:not(:empty){margin-bottom:16px}
+#activityStatus button{margin-left:8px}
+#activity .activity-entry{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:17px;align-items:start;padding:20px 4px;border-bottom:1px solid var(--b)}
+#activity .activity-entry:last-child{border-bottom:0}
+#activity .activity-dot{width:7px;height:7px;margin-top:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(109,140,220,.1)}
+#activity .activity-entry h3{margin:0;font-weight:600;line-height:1.5;letter-spacing:-.015em;font-size:15px}
+#activity .activity-entry p{margin:5px 0 0;line-height:1.6;font-size:14px;overflow-wrap:anywhere;color:var(--m)}
+#activity .activity-entry time{color:var(--m);font-size:12px;line-height:1.7;white-space:nowrap;padding-top:2px}
+#activity .activity-entry small{display:block;color:var(--m);font-size:12px;line-height:1.6;margin-top:6px}
+@media(max-width:650px){#activity{padding-block:20px}#activity .activity-entry{grid-template-columns:8px minmax(0,1fr);gap:8px 13px;padding-block:16px}#activity .activity-entry time{grid-column:2;padding-top:0}#activity #logList{padding:14px}}

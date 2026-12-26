@@ -1,0 +1,145 @@
+/* Ambient lighting and interface details */
+:root {
+  --aurora-blue: rgba(52, 121, 228, .16);
+  --aurora-violet: rgba(133, 84, 224, .13);
+  --glass: rgba(255, 255, 255, .86);
+  --glass-end: rgba(246, 248, 253, .89);
+  --glass-edge: rgba(80, 111, 167, .19);
+  --spot: rgba(85, 139, 232, .12);
+  --edge-blue: rgba(71, 139, 244, .8);
+  --edge-violet: rgba(151, 100, 237, .72);
+}
+html[data-theme="dark"] {
+  --aurora-blue: rgba(40, 105, 220, .23);
+  --aurora-violet: rgba(112, 65, 204, .20);
+  --glass: rgba(15, 18, 26, .87);
+  --glass-end: rgba(9, 11, 18, .93);
+  --glass-edge: rgba(156, 183, 237, .18);
+  --spot: rgba(93, 143, 240, .15);
+}
+.atmosphere { isolation: isolate; }
+.ambient-aurora, .light-trails { position: absolute; inset: 0; pointer-events: none; }
+.ambient-aurora { z-index: 0; overflow: hidden; }
+.ambient-aurora i { position: absolute; display: block; border-radius: 50%; }
+.aurora-blue {
+  width: 75%; height: 56%; left: -22%; top: -16%;
+  background: radial-gradient(ellipse, var(--aurora-blue), transparent 68%);
+  animation: aurora-blue-drift 28s ease-in-out infinite alternate;
+}
+.aurora-violet {
+  width: 80%; height: 64%; right: -23%; bottom: -19%;
+  background: radial-gradient(ellipse, var(--aurora-violet), transparent 68%);
+  animation: aurora-violet-drift 34s ease-in-out infinite alternate;
+}
+@keyframes aurora-blue-drift { to { transform: translate3d(16%, 18%, 0) scale(1.08); } }
+@keyframes aurora-violet-drift { to { transform: translate3d(-16%, -12%, 0) scale(1.08); } }
+.light-trails { z-index: 2; width: 100%; height: 100%; opacity: .48; }
+.trail-base { stroke-width: 1; opacity: .28; }
+.trail-run { stroke-width: 1.8; stroke-dasharray: 12 88; stroke-dashoffset: 100; }
+.trail-one { animation: trail-flow 16s linear infinite; }
+.trail-two { animation: trail-flow 21s 4s linear infinite; }
+@keyframes trail-flow { to { stroke-dashoffset: 0; } }
+.particle-field { z-index: 3; }
+html:not([data-theme="dark"]) .light-trails { opacity: .27; }
+
+/* Primary actions and focus states */
+.btn.pri, .send {
+  background: linear-gradient(115deg, #3868b9 0%, #5264ca 52%, #7153c2 100%);
+  color: #fff; border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 14px rgba(65,91,175,.20);
+}
+.btn.pri { position: relative; overflow: hidden; isolation: isolate; }
+.btn.pri::before {
+  content: ""; position: absolute; inset: -40% -70%; pointer-events: none; z-index: -1;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.22) 50%, transparent 58%);
+  transform: translateX(-35%); transition: transform .65s cubic-bezier(.22,1,.36,1);
+}
+.btn.pri:hover::before { transform: translateX(35%); }
+.btn.pri:hover, .send:hover {
+  background: linear-gradient(115deg, #3868b9 0%, #5264ca 52%, #7153c2 100%);
+  color: #fff; opacity: 1; box-shadow: 0 6px 18px rgba(73,97,189,.28);
+}
+.btn[data-magnetic] {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate .24s cubic-bezier(.22,1,.36,1), transform .2s ease,
+              background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+:focus-visible { outline: 2px solid #648fe3; outline-offset: 3px; }
+
+/* Frosted surfaces stay opaque enough for text to remain legible. */
+.panel, .dock, dialog {
+  background: linear-gradient(135deg, var(--glass), var(--glass-end));
+  border-color: var(--glass-edge);
+}
+@supports (backdrop-filter: blur(10px)) {
+  .panel, .dock, dialog { backdrop-filter: blur(10px); }
+}
+.card {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(135deg, var(--glass), var(--glass-end));
+  border-color: var(--glass-edge);
+  transition: transform .22s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .22s ease;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot), transparent 70%);
+  opacity: 0; transition: opacity .22s ease;
+}
+.card.is-spotlit::before, .card:focus-within::before { opacity: 1; }
+.card:hover, .card:focus-within {
+  transform: translateY(-2px); border-color: var(--glass-edge);
+  box-shadow: 0 8px 22px var(--shadow);
+}
+/* Border motion is limited to active surfaces. */
+dialog { position: fixed; inset: 0; }
+.dock::after, dialog::after {
+  content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
+  display: none; pointer-events: none; opacity: 0;
+  background: linear-gradient(110deg, transparent 15%, var(--edge-blue) 40%, var(--edge-violet) 60%, transparent 85%);
+  background-size: 230% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .dock::after, dialog::after { display: block; }
+}
+.dock:focus-within::after, dialog[open]::after { opacity: .7; animation: edge-flow 5s linear infinite; }
+@keyframes edge-flow { from { background-position: 200% 0; } to { background-position: -30% 0; } }
+.dock:focus-within { border-color: #648fe3; box-shadow: 0 0 0 3px rgba(100,143,227,.12), 0 8px 24px var(--shadow); }
+.dock { gap: 10px; }
+.dock select { background: var(--glass-end); border-color: var(--glass-edge); }
+.dock .send { transition: transform .2s ease, box-shadow .2s ease; }
+.dock .send:hover { transform: translateY(-1px); }
+#nav #pill { background: linear-gradient(110deg, var(--nav-active), rgba(117,112,209,.10)); }
+dialog { max-height: 90vh; max-height: 90dvh; overflow: auto; box-shadow: 0 20px 60px var(--shadow); }
+dialog::backdrop { background: rgba(5, 8, 16, .57); }
+
+/* Elements are only hidden after the observer is attached. */
+.reveal-ready {
+  transition: opacity .5s ease, translate .5s cubic-bezier(.22,1,.36,1),
+              transform .22s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .22s ease;
+}
+.reveal-ready:not(.is-revealed) { opacity: 0; translate: 0 12px; }
+body.motion-paused .aurora-blue, body.motion-paused .aurora-violet,
+body.motion-paused .trail-run, body.motion-paused .dock::after, body.motion-paused dialog::after {
+  animation-play-state: paused !important;
+}
+@media (max-width: 740px) {
+  .light-trails { opacity: .30; }
+  .panel, .dock, dialog { backdrop-filter: none; }
+  dialog::backdrop { backdrop-filter: none; }
+  dialog {
+    position: fixed; inset: auto 0 0; width: 100%; max-width: none; margin: 0 auto;
+    border-radius: 20px 20px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blue, .aurora-violet, .trail-run, .dock::after, dialog::after { animation: none !important; }
+  .reveal-ready, .reveal-ready:not(.is-revealed) { opacity: 1; translate: none; }
+  .btn[data-magnetic] { translate: none; }
+}
+body.reduced .reveal-ready, body.reduced .reveal-ready:not(.is-revealed) { opacity: 1; translate: none; }
+body.reduced .btn[data-magnetic] { translate: none; }
+body.reduced .aurora-blue, body.reduced .aurora-violet, body.reduced .trail-run,
+body.reduced .dock::after, body.reduced dialog::after { animation: none !important; }

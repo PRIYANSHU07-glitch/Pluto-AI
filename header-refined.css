@@ -1,0 +1,56 @@
+/* Floating Pluto identity and a quiet, responsive navigation bar. */
+#nav, html[data-theme="dark"] #nav {
+  background: var(--bg);
+  border-bottom: 1px solid var(--b);
+  box-shadow: none;
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+#nav.is-scrolled {
+  box-shadow: 0 4px 18px var(--shadow);
+}
+#nav .header-inner { min-height: 68px; }
+#nav .brand {
+  display: inline-flex; align-items: center; gap: 9px; padding: 0;
+  color: var(--t); background: transparent; border: 0; border-radius: 8px;
+  letter-spacing: -.045em; line-height: 1;
+}
+#nav .brand .brand-emblem, #nav .brand:hover .brand-emblem {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
+}
+#nav .brand .pluto-mark { display: block; width: 100%; height: 100%; object-fit: contain; }
+#nav .brand:hover .brand-emblem { transform: rotate(-7deg) translateY(-1px); }
+#nav .brand-name { font-size: 21px; font-weight: 680; white-space: nowrap; }
+#nav .brand-name span { font-weight: 570; color: #456bd0; }
+html[data-theme="dark"] #nav .brand-name span { color: #9ab4ff; }
+#nav #menu { height: 46px; gap: 4px; }
+#nav #menu button, #nav #menu button.on, #nav #menu button:hover:not(.on) {
+  background: transparent; border: 0; border-radius: 8px;
+}
+#nav #menu button { color: var(--m); font-size: 14px; font-weight: 550; }
+#nav #menu button.on, #nav #menu button:hover:not(.on) { color: var(--t); }
+#nav #pill {
+  top: auto; bottom: 0; height: 2px; border: 0; border-radius: 2px;
+  background: linear-gradient(90deg, #4285e8, #8061df);
+  transition: transform .32s cubic-bezier(.22,1,.36,1), width .32s cubic-bezier(.22,1,.36,1), opacity .18s ease;
+}
+#nav .nav-r .ib, #nav .theme-toggle { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+#nav .theme-toggle { background: transparent; }
+#nav .nav-r .ib:hover, #nav .theme-toggle:hover { background: var(--s2); }
+@media (max-width: 900px) {
+  #nav .header-inner { min-height: 62px; }
+  #nav #menu { height: auto; }
+  #nav #menu button.on { background: var(--nav-active); }
+  #nav .brand .brand-emblem, #nav .brand:hover .brand-emblem { width: 39px; height: 39px; }
+}
+@media (max-width: 520px) {
+  #nav .header-inner { min-height: 58px; }
+  #nav .brand { gap: 5px; }
+  #nav .brand-name { font-size: 18px; }
+  #nav .brand .brand-emblem, #nav .brand:hover .brand-emblem { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nav .brand .brand-emblem, #nav .brand:hover .brand-emblem { transform: none; transition: none; }
+}
+body.reduced #nav .brand .brand-emblem, body.reduced #nav .brand:hover .brand-emblem { transform: none; transition: none; }

@@ -1,0 +1,141 @@
+/* Final presentation and resilient robot layout. */
+:root {
+  --f: Inter, "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --surface-top: rgba(255, 255, 255, .80);
+  --surface-bottom: rgba(238, 244, 255, .82);
+  --surface-border: rgba(73, 110, 176, .26);
+  --surface-shine: rgba(255, 255, 255, .95);
+  --surface-shadow: rgba(44, 77, 132, .11);
+  --card-tint: rgba(77, 113, 218, .15);
+  --blue-light: rgba(61, 122, 231, .21);
+  --violet-light: rgba(139, 88, 231, .17);
+  --aurora-blue: var(--blue-light);
+  --aurora-violet: var(--violet-light);
+}
+html[data-theme="dark"] {
+  --surface-top: rgba(27, 34, 49, .78);
+  --surface-bottom: rgba(12, 16, 26, .85);
+  --surface-border: rgba(149, 176, 232, .26);
+  --surface-shine: rgba(165, 191, 245, .21);
+  --surface-shadow: rgba(0, 0, 0, .38);
+  --card-tint: rgba(105, 137, 244, .20);
+  --blue-light: rgba(44, 104, 221, .30);
+  --violet-light: rgba(120, 67, 211, .25);
+}
+body { font-family: var(--f); }
+#nav { background: #fff; }
+html[data-theme="dark"] #nav { background: #000; }
+#nav .brand { gap: 8px; }
+.brand-emblem, #nav .brand:hover .brand-emblem {
+  width: 46px; height: 46px; background: none; border-radius: 12px; box-shadow: none; overflow: hidden;
+}
+.brand-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-emblem .logo-light { mix-blend-mode: multiply; }
+.brand-emblem .logo-dark { display: none; mix-blend-mode: screen; }
+html[data-theme="dark"] .brand-emblem .logo-light { display: none; }
+html[data-theme="dark"] .brand-emblem .logo-dark { display: block; }
+.brand-name { font-size: 20px; font-weight: 680; letter-spacing: -.045em; }
+.brand-name span { color: #4369c8; }
+html[data-theme="dark"] .brand-name span { color: #91aaff; }
+
+/* The robot is in the HTML and never waits for animation or application startup. */
+.hero .corewrap {
+  width: clamp(185px, 25vh, 250px); max-width: 72vw; aspect-ratio: auto;
+  margin: 12px auto 7px; animation: none; opacity: 1; visibility: visible;
+}
+.hero .corewrap .rbwrap, .mini .rbwrap {
+  position: relative; left: auto; top: auto; width: 100%; height: auto;
+}
+.hero .robot, .mini .robot { display: block; width: 100%; height: auto; }
+.mini .rbwrap { width: 70px; flex: none; }
+.hero .robot { filter: drop-shadow(0 5px 9px rgba(54, 91, 155, .20)); }
+.hero h1.welcome { font-size: clamp(38px, 5.6vw, 76px); letter-spacing: -.055em; }
+.hero .lead { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; }
+
+/* Soft lighting remains behind the content. */
+.aurora-blue { width: 92%; height: 75%; left: -28%; top: -26%; }
+.aurora-violet { width: 96%; height: 80%; right: -29%; bottom: -28%; }
+.light-trails { opacity: .66; }
+.trail-base { stroke-width: 1.3; opacity: .38; }
+.trail-run { stroke-width: 2.2; }
+html:not([data-theme="dark"]) .light-trails { opacity: .39; }
+
+/* Actions have a visible gradient at rest and a gentle pointer response. */
+.btn.pri, .send, .btn.pri:hover, .send:hover {
+  background: linear-gradient(112deg, #3268c5 0%, #505bd0 54%, #7549c7 100%);
+  color: #fff; border: 1px solid rgba(152, 172, 255, .40);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 14px rgba(62, 87, 189, .24);
+}
+.btn.pri::before { z-index: 0; opacity: .55; }
+.btn.pri:hover, .send:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 20px rgba(75, 90, 205, .32); }
+.hero .btn:not(.pri) { background: var(--surface-top); border-color: var(--surface-border); }
+@media (hover: hover) and (pointer: fine) {
+  .hero .btn:hover { box-shadow: 0 6px 18px rgba(71, 100, 188, .22); }
+}
+
+/* Frosted surfaces use a contrasting edge and a soft internal highlight. */
+.panel, .card, .dock, dialog, .workspace-card {
+  background: linear-gradient(135deg, var(--surface-top), var(--surface-bottom));
+  border-color: var(--surface-border);
+  box-shadow: inset 0 1px 0 var(--surface-shine), 0 6px 22px var(--surface-shadow);
+}
+@supports (backdrop-filter: blur(10px)) {
+  @media (min-width: 741px) {
+    .panel.status, .card, .dock, dialog, .workspace-card { backdrop-filter: blur(10px); }
+  }
+}
+.workspace-overview { margin: 24px auto 0; }
+.workspace-heading { margin-bottom: 12px; }
+.workspace-label {
+  margin: 0 0 3px; color: var(--m); font-size: 11px; font-weight: 650; letter-spacing: .12em;
+}
+.workspace-heading h2 { margin: 0; font-size: clamp(21px, 2.1vw, 28px); letter-spacing: -.035em; line-height: 1.25; }
+.workspace-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.workspace-card {
+  position: relative; display: flex; align-items: center; gap: 12px; min-width: 0;
+  text-align: left; padding: 17px; border: 1px solid var(--surface-border); border-radius: 15px;
+  overflow: hidden; isolation: isolate;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.workspace-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--card-tint), transparent 75%);
+  transition: opacity .22s ease;
+}
+.workspace-card:hover::before, .workspace-card:focus-visible::before { opacity: 1; }
+.workspace-card:hover, .workspace-card:focus-visible, .card:hover, .card:focus-within {
+  transform: translateY(-3px); border-color: #7895d7;
+  box-shadow: inset 0 1px 0 var(--surface-shine), 0 9px 24px var(--surface-shadow);
+}
+.workspace-icon {
+  display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px;
+  background: var(--card-tint); color: var(--t);
+}
+.workspace-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.workspace-card strong, .workspace-card small { display: block; }
+.workspace-card strong { font-size: 16px; line-height: 1.35; font-weight: 650; }
+.workspace-card small { margin-top: 3px; color: var(--m); font-size: 13px; line-height: 1.4; }
+.card-arrow { margin-left: auto; color: var(--m); transition: transform .2s ease; }
+.workspace-card:hover .card-arrow { transform: translate(2px, -2px); }
+
+/* Reveals never hide content while a browser is waiting for an observer. */
+.reveal-ready, .reveal-ready:not(.is-revealed) { opacity: 1; translate: none; }
+.reveal-ready.is-revealed { animation: content-enter .35s ease both; }
+@keyframes content-enter {
+  from { opacity: .88; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 740px) {
+  .hero .corewrap { width: clamp(160px, 41vw, 205px); margin: 10px auto 4px; }
+  .hero h1.welcome { font-size: clamp(35px, 9vw, 55px); }
+  .workspace-grid { grid-template-columns: 1fr; gap: 8px; }
+  .workspace-card { padding: 13px 14px; }
+  .workspace-overview { margin-top: 18px; }
+  .brand-emblem, #nav .brand:hover .brand-emblem { width: 36px; height: 36px; }
+  .brand-name { font-size: 18px; }
+  .light-trails { opacity: .36; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready.is-revealed { animation: none; }
+}
+body.reduced .reveal-ready.is-revealed { animation: none; }

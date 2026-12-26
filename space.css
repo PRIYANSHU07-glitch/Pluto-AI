@@ -1,0 +1,54 @@
+/* Black space surfaces and a standalone Pluto avatar. */
+html[data-theme="dark"] {
+  --bg: #000000;
+  --s: #0b0b0b;
+  --s2: #171717;
+  --t: #f5f5f5;
+  --m: #adadad;
+  --b: rgba(255, 255, 255, .15);
+  --c: #dedede;
+  --v: #b8b8b8;
+  --g: #d0d0d0;
+  --ink: #dddddd;
+  --accent: #d7e2f2;
+  --nav: rgba(0, 0, 0, .96);
+  --panel: rgba(12, 12, 12, .88);
+  --panel2: rgba(8, 8, 8, .94);
+  --dock: rgba(14, 14, 14, .98);
+  --accent-bg: #eeeeee;
+  --accent-fg: #111111;
+  --haze: rgba(255, 255, 255, .02);
+  --shadow: rgba(0, 0, 0, .48);
+  --nav-active: rgba(255, 255, 255, .09);
+  --nav-active-text: #ffffff;
+}
+html[data-theme="dark"], html[data-theme="dark"] .atmosphere { background: #000000; }
+html[data-theme="dark"] #nav { background: #000000; }
+html[data-theme="dark"] .stage-haze { background: none; }
+.hero .corewrap {
+  width: clamp(150px, 20vh, 225px);
+  max-width: 72vw;
+  aspect-ratio: 240 / 290;
+  margin: 20px auto 8px;
+  animation: stage-in .65s .65s var(--ease) both;
+}
+.hero .corewrap .rbwrap { left: 0; top: 0; width: 100%; }
+.robot .rb-halo { display: none; }
+.hero .lead {
+  max-width: 50ch;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.6;
+  animation: description-in .6s .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+.hero .cta { animation: description-in .55s .72s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes description-in {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 740px) {
+  .hero .corewrap { width: clamp(135px, 36vw, 180px); margin: 16px auto 6px; }
+  .hero .lead { max-width: 36ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .lead, .hero .cta, .hero .corewrap { animation: none; }
+}

@@ -1,0 +1,23 @@
+#settings .account-panel{margin-bottom:28px}
+#settings .account-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#settings .account-heading h3{margin:0;font-size:21px;font-weight:650;letter-spacing:-.03em;text-transform:none}
+#settings .account-heading p,#settings .account-forms p{color:var(--m);font-size:14px;line-height:1.65;margin:6px 0 0}
+#settings .account-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--s2);color:var(--ink);flex:none}
+#settings .account-details{display:flex;gap:48px;margin:26px 0;padding-bottom:22px;border-bottom:1px solid var(--b)}
+#settings .account-details dt{color:var(--m);font-size:12px;margin-bottom:5px}
+#settings .account-details dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+#settings .account-forms{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+#settings .account-forms h4{font-size:16px;font-weight:600;margin:0;letter-spacing:-.015em}
+#settings .account-forms form{min-width:0}
+#settings .account-forms form+form{border-left:1px solid var(--b);padding-left:30px}
+#settings .account-forms label{display:block;font-size:13px;margin:17px 0 7px;color:var(--t)}
+#settings .account-forms input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--b);border-radius:10px;background:var(--s2);color:var(--t);padding:10px 12px;font:inherit;transition:border-color .2s,box-shadow .2s}
+#settings .account-forms input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#settings .account-forms small{display:block;margin-top:7px;font-size:12px;line-height:1.5;color:var(--m)}
+#settings .account-forms button[type=submit]{margin-top:20px;min-height:44px}
+#settings .account-forms [role=status]{font-size:13px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+#settings [data-error=true]{color:#c04a5c}
+html[data-theme=dark] #settings [data-error=true]{color:#ffa8b8}
+#accountProfileStatus button{margin-left:8px}
+@media(max-width:740px){#settings .account-forms{grid-template-columns:1fr;gap:28px}#settings .account-forms form+form{border-left:0;border-top:1px solid var(--b);padding:24px 0 0}#settings .account-details{gap:24px;flex-wrap:wrap}#settings .account-forms input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#settings .account-forms input{transition:none}}

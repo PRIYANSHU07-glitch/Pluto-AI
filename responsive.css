@@ -1,0 +1,159 @@
+@media(max-width:1000px) {
+  #nav {
+    gap:12px;
+    padding:12px 20px
+  }
+  .online {
+    display:none
+  }
+  .hero {
+    gap:12px;
+    min-height:360px
+  }
+  .grid2 {
+    grid-template-columns:minmax(0,1fr) 280px
+  }
+  .status {
+    gap:12px
+  }
+  .status .kv {
+    padding-left:12px;
+    min-width:85px
+  }
+}
+@media(max-width:740px) {
+  #nav {
+    padding:10px 14px
+  }
+  .nav-r {
+    gap:7px
+  }
+  .nav-r .micbtn {
+    display:none
+  }
+  #burger {
+    display:grid
+  }
+  #menu {
+    display:none;
+    position:absolute;
+    top:calc(100% + 6px);
+    left:12px;
+    right:12px;
+    flex-direction:column;
+    align-items:stretch;
+    padding:8px;
+    border:1px solid var(--b);
+    border-radius:14px;
+    box-shadow:0 12px 30px var(--shadow)
+  }
+  #menu.open {
+    display:flex
+  }
+  #menu button {
+    text-align:left;
+    padding:11px 14px
+  }
+  main {
+    padding:18px 16px calc(105px + env(safe-area-inset-bottom,0px))
+  }
+  .hero {
+    grid-template-columns:1fr;
+    gap:0;
+    min-height:0
+  }
+  .copy {
+    padding:18px 0 0;
+    text-align:center;
+    max-width:none
+  }
+  h1 {
+    max-width:none;
+    font-size:clamp(38px,10vw,60px)
+  }
+  .lead {
+    margin:14px auto 20px
+  }
+  .cta {
+    justify-content:center
+  }
+  .eyebrow {
+    margin-bottom:12px
+  }
+  .corewrap {
+    width:min(100%,360px);
+    margin:6px auto 0
+  }
+  .status {
+    gap:12px;
+    padding:14px
+  }
+  .status-heading {
+    width:100%
+  }
+  .status .kv {
+    flex:1;
+    min-width:80px
+  }
+  .status .kv:first-of-type {
+    border:0;
+    padding:0
+  }
+  .grid2 {
+    grid-template-columns:1fr
+  }
+  .chat {
+    height:55vh
+  }
+  .dock {
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    width:calc(100% - 16px);
+    gap:5px;
+    padding:6px
+  }
+  .dock .chip {
+    display:none
+  }
+  .dock .ib {
+    flex:none
+  }
+  .dock select {
+    max-width:67px
+  }
+  .card {
+    padding:14px
+  }
+  .meta {
+    width:100%
+  }
+}
+@media(max-width:400px) {
+  .status .kv {
+    border:0;
+    padding-left:0
+  }
+  .brand {
+    font-size:14px
+  }
+  .mark {
+    width:24px;
+    height:24px
+  }
+  .btn {
+    padding:10px 13px
+  }
+  #nav {
+    gap:6px
+  }
+}
+@media(max-height:550px) and (min-width:741px) {
+  .hero {
+    min-height:300px
+  }
+  .corewrap {
+    width:min(100%,380px)
+  }
+  main {
+    padding-top:12px
+  }
+}

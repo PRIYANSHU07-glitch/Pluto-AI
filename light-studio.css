@@ -1,0 +1,67 @@
+/* Articulated legs stay aligned at the hips in both themes. */
+.robot .rb-leg-motion { transform-box: fill-box; transform-origin: 50% 0%; }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduced) .hero .rb-leg-left .rb-leg-motion {
+    animation: leg-left-idle 3.8s ease-in-out infinite;
+  }
+  body:not(.reduced) .hero .rb-leg-right .rb-leg-motion {
+    animation: leg-right-idle 3.8s ease-in-out infinite;
+  }
+}
+@keyframes leg-left-idle {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 2deg; }
+}
+@keyframes leg-right-idle {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: -2deg; }
+}
+
+.light-studio-orbits { display: none; }
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --s: #ffffff;
+  --s2: #eaf0fc;
+  --t: #192338;
+  --m: #4b5870;
+  --b: rgba(66, 91, 138, .18);
+  --accent: #355caa;
+  --ink: #4266a6;
+  --nav: rgba(255, 255, 255, .96);
+  --panel: rgba(255, 255, 255, .86);
+  --panel2: rgba(237, 243, 255, .88);
+  --dock: rgba(250, 252, 255, .96);
+  --shadow: rgba(48, 72, 125, .13);
+  --surface-top: rgba(255, 255, 255, .90);
+  --surface-bottom: rgba(233, 240, 255, .86);
+  --surface-border: rgba(81, 115, 180, .24);
+  --surface-shine: rgba(255, 255, 255, .98);
+  --surface-shadow: rgba(52, 78, 139, .13);
+  --blue-light: rgba(83, 139, 238, .20);
+  --violet-light: rgba(159, 105, 234, .17);
+  --title-spectrum: linear-gradient(110deg, #2453a0, #08738a 34%, #5142b5 65%, #7839a8);
+}
+/* Keep the light canvas plain, with the particle field still visible. */
+html[data-theme="light"] .atmosphere { background: #ffffff; }
+html[data-theme="light"] .ambient-aurora,
+html[data-theme="light"] .light-studio-orbits,
+html[data-theme="light"] .light-trails,
+html[data-theme="light"] .atmosphere::after { display: none; }
+html[data-theme="light"] #nav {
+  background: rgba(255, 255, 255, .96);
+  border-bottom-color: rgba(83, 112, 168, .17);
+}
+html[data-theme="light"] .hero .robot {
+  filter: drop-shadow(0 5px 9px rgba(49, 81, 143, .24));
+}
+html[data-theme="light"] #hero-rbWhite stop:nth-child(2),
+html[data-theme="light"] #mini-rbWhite stop:nth-child(2) { stop-color: #e0e9f6; }
+html[data-theme="light"] #hero-rbWhite stop:nth-child(3),
+html[data-theme="light"] #mini-rbWhite stop:nth-child(3) { stop-color: #a8bbd4; }
+html[data-theme="light"] .panel.status,
+html[data-theme="light"] .workspace-card {
+  background: linear-gradient(120deg, rgba(255,255,255,.94), rgba(230,239,255,.86) 65%, rgba(242,234,255,.87));
+}
+html[data-theme="light"] .btn.pri, html[data-theme="light"] .send {
+  background: linear-gradient(112deg, #305db2, #574fc0 58%, #7042b4);
+}

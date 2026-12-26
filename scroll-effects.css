@@ -1,0 +1,52 @@
+/* A scroll-controlled hero and viewport reveals. Native scrolling stays intact. */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+.ambient-grid { display: none !important; }
+.hero-scene.can-pin {
+  padding-bottom: clamp(90px, 20vh, 180px);
+}
+.hero-scene.can-pin > .hero {
+  position: sticky;
+  top: var(--scene-pin-top, 80px);
+  z-index: 2;
+}
+.hero-scene .hero .copy {
+  translate: 0 var(--scene-copy-y, 0px);
+  scale: var(--scene-copy-scale, 1);
+  opacity: var(--scene-copy-opacity, 1);
+  transform-origin: center top;
+}
+.hero-scene .hero .corewrap {
+  translate: 0 var(--scene-robot-y, 0px);
+  scale: var(--scene-robot-scale, 1);
+  rotate: var(--scene-robot-rotate, 0deg);
+  transform-origin: center top;
+}
+.hero-scene .hero .copy:focus-within { opacity: 1; translate: none; scale: none; }
+.scroll-motion {
+  opacity: var(--enter-opacity, 1);
+  translate: 0 var(--enter-y, 0px);
+}
+.scroll-motion.reveal-ready, .scroll-motion.reveal-ready:not(.is-revealed) {
+  opacity: var(--enter-opacity, 1);
+  translate: 0 var(--enter-y, 0px);
+}
+.scroll-motion.reveal-ready.is-revealed { animation: none; }
+.scroll-motion:focus-within { opacity: 1; translate: none; }
+.atmosphere .light-trails { translate: 0 var(--scene-trail-y, 0px); }
+@supports (overflow: clip) { body { overflow-x: clip; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-scene.can-pin { padding-bottom: 0; }
+  .hero-scene.can-pin > .hero { position: static; }
+  .hero-scene .hero .copy, .hero-scene .hero .corewrap,
+  .scroll-motion, .atmosphere .light-trails {
+    opacity: 1; translate: none; scale: none; rotate: none;
+  }
+}
+body.reduced .hero-scene.can-pin { padding-bottom: 0; }
+body.reduced .hero-scene.can-pin > .hero { position: static; }
+body.reduced .hero-scene .hero .copy, body.reduced .hero-scene .hero .corewrap,
+body.reduced .scroll-motion, body.reduced .atmosphere .light-trails {
+  opacity: 1; translate: none; scale: none; rotate: none;
+}
+html:has(body.reduced) { scroll-behavior: auto; }

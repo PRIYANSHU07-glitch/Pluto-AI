@@ -1,0 +1,87 @@
+/* Pluto's responsive header, typography, and robot motion. */
+:root {
+  --f: Inter, "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --nav-active: rgba(69, 116, 180, .10);
+  --nav-active-text: #315c94;
+  --logo-start: #29496f;
+  --logo-end: #557fb4;
+}
+[data-theme="dark"] {
+  --nav-active: rgba(136, 180, 242, .15);
+  --nav-active-text: #c1dbff;
+  --logo-start: #416a9e;
+  --logo-end: #769ed2;
+}
+body { font-family: var(--f); -webkit-font-smoothing: antialiased; }
+.atmosphere {
+  background: radial-gradient(ellipse at 78% 42%, rgba(105, 157, 230, .07), transparent 49%),
+              radial-gradient(ellipse at 14% 69%, rgba(105, 157, 230, .05), transparent 45%), var(--bg);
+}
+#nav { display: block; padding: 0; }
+.header-inner {
+  max-width: 1440px; min-height: 72px; margin: 0 auto; padding: 0 32px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px;
+}
+#nav .brand { gap: 11px; padding: 0; letter-spacing: -.045em; color: var(--t); }
+.brand-emblem {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+  background: linear-gradient(145deg, var(--logo-start), var(--logo-end));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 2px 7px rgba(40, 76, 122, .17);
+}
+.brand-emblem .mark { display: block; width: 36px; height: 36px; color: #fff; }
+.brand-name { font-size: 21px; font-weight: 680; line-height: 1; white-space: nowrap; }
+.brand-name span { color: var(--accent); font-weight: 600; }
+#menu { justify-content: center; gap: 4px; }
+#menu button { padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 550; letter-spacing: -.015em; }
+#menu button:hover, #menu button.on { background: var(--nav-active); color: var(--nav-active-text); }
+.nav-r { gap: 9px; }
+.online { display: inline-flex; align-items: center; gap: 7px; color: var(--m); font-size: 12px; letter-spacing: 0; font-weight: 550; }
+.online::before { display: none; }
+.online i { width: 7px; height: 7px; border-radius: 50%; background: #5b9b85; box-shadow: 0 0 0 3px rgba(91, 155, 133, .12); }
+.header-divider { width: 1px; height: 24px; background: var(--b); margin: 0 2px; }
+#nav .ib { width: 40px; height: 40px; border-radius: 12px; }
+#nav .theme-toggle { min-height: 40px; }
+.hero h1.welcome { font-weight: 650; letter-spacing: -.06em; }
+.hero .lead { line-height: 1.55; }
+.hero .corewrap { width: clamp(260px, 37vh, 420px); max-width: 90vw; }
+.robot .rb-head, .robot .rb-eyes, .robot .rb-chest { transform-box: fill-box; transform-origin: center; }
+.corewrap .rb-head { transform: translate(var(--head-x, 0px), var(--head-y, 0px)); transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+.corewrap .rb-eyes { transform: translate(var(--gaze-x, 0px), var(--gaze-y, 0px)); transition: transform .28s ease-out; }
+body:not(.reduced) .robot .rb-head { animation: head-idle 7s ease-in-out infinite alternate; }
+body:not(.reduced) .robot .rb-eyes { animation: blink-eyes 5.8s ease-in-out infinite; }
+body:not(.reduced) .robot .rb-chest { animation: chest-turn 18s linear infinite; }
+body:not(.reduced) .plat .pl-core { animation: platform-breathe 3.5s ease-in-out infinite alternate; }
+body[data-agent-state="listening"] .robot .rb-head { animation-name: head-listen; animation-duration: 2.8s; }
+body[data-agent-state="speaking"] .robot .rb-mouth { transform-box: fill-box; transform-origin: center; animation: mouth-talk .22s ease-in-out infinite alternate; }
+@keyframes head-idle { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+@keyframes head-listen { from { rotate: -3deg; } to { rotate: 4deg; } }
+@keyframes blink-eyes { 0%, 90%, 96%, 100% { scale: 1 1; } 93%, 94% { scale: 1 .06; } }
+@keyframes chest-turn { to { rotate: 360deg; } }
+@keyframes platform-breathe { from { opacity: .22; } to { opacity: .48; } }
+@keyframes mouth-talk { from { transform: scaleY(.8); } to { transform: scaleY(1.8); } }
+body.motion-paused .robot *, body.motion-paused .plat * { animation-play-state: paused !important; }
+@media (max-width: 1100px) { .online { display: none; } }
+@media (max-width: 900px) {
+  .header-inner { grid-template-columns: 1fr auto; min-height: 64px; padding: 0 18px; gap: 12px; }
+  #burger { display: grid; }
+  #menu {
+    display: none; position: absolute; top: calc(100% + 6px); left: 12px; right: 12px;
+    flex-direction: column; align-items: stretch; padding: 8px; border: 1px solid var(--b);
+    border-radius: 16px; background: var(--s); box-shadow: 0 12px 30px var(--shadow);
+  }
+  #menu.open { display: flex; }
+  #menu button { text-align: left; padding: 12px 14px; }
+}
+@media (max-width: 520px) {
+  .header-inner { min-height: 60px; padding: 0 10px; gap: 6px; }
+  #nav .brand { gap: 7px; }
+  .brand-emblem { width: 35px; height: 35px; border-radius: 11px; }
+  .brand-emblem .mark { width: 30px; height: 30px; }
+  .brand-name { font-size: 18px; }
+  .nav-r { gap: 5px; }
+  .header-divider, #nav .nav-r .micbtn { display: none; }
+  #nav .ib { width: 36px; height: 36px; }
+  #nav .theme-toggle { min-height: 36px; }
+  .hero .corewrap { width: min(70vw, 300px); }
+}
+@media (max-width: 350px) { .theme-label { display: none; } }
