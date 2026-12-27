@@ -64,6 +64,9 @@
       const auto = document.createElement('option');
       auto.value = 'auto';
       auto.textContent = 'Automatic';
+      const heygen = document.createElement('option');
+      heygen.value = 'heygen-turbo';
+      heygen.textContent = 'HeyGen Turbo (OpenRouter)';
       const voices = availableVoices().filter(v => ['en', 'hi'].includes(language(v.lang)));
       const seen = new Set();
       const options = voices.sort((a, b) => Number(b.localService) - Number(a.localService) ||
@@ -76,9 +79,9 @@
         option.textContent = voice.name + ' · ' + voice.lang + (voice.localService ? '' : ' · Online');
         return [option];
       });
-      select.replaceChildren(auto, ...options);
-      select.value = seen.has(selected) ? selected : 'auto';
-      preview.disabled = !window.speechSynthesis || !window.SpeechSynthesisUtterance;
+      select.replaceChildren(auto, heygen, ...options);
+      select.value = selected === 'heygen-turbo' || seen.has(selected) ? selected : 'auto';
+      preview.disabled = select.value !== 'heygen-turbo' && (!window.speechSynthesis || !window.SpeechSynthesisUtterance);
       if (!previewing && !options.length && !preview.disabled) status.textContent = 'Using the browser default voice.';
     }
 
@@ -126,6 +129,13 @@
     onFinish?.(reason);
   }
 
+  function finishRemote(current, reason) {
+    if (speech !== current) return;
+    speech = null;
+    if (current.url) URL.revokeObjectURL(current.url);
+    current.onFinish?.(reason);
+  }
+
   P.voice = {
     supported: !!SR,
     isSpeaking: () => !!speech,
@@ -158,9 +168,30 @@
 
     speak(text, lang, onFinish, options = {}) {
       this.stopSpeaking();
-      if ((!options.preview && P.set().voice === 'off') || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
+      if (!options.preview && P.set().voice === 'off') return false;
       const spokenText = prepareSpokenText(text);
       if (!spokenText) return false;
+      if ((options.voiceKey || P.set().voiceName) === 'heygen-turbo') {
+        const current = { type:'remote', controller:new AbortController(), audio:null, url:null, onFinish };
+        speech = current;
+        fetch('/api/speech', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({text:spokenText}),
+          signal:current.controller.signal
+        }).then(async response => {
+          if (!response.ok) throw new Error('Speech request failed');
+          const blob = await response.blob();
+          if (speech !== current) return;
+          current.url = URL.createObjectURL(blob);
+          current.audio = new Audio(current.url);
+          current.audio.onended = () => finishRemote(current,'ended');
+          current.audio.onerror = () => finishRemote(current,'error');
+          await current.audio.play();
+        }).catch(() => finishRemote(current,'error'));
+        return true;
+      }
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
       let utterance;
       try {
         utterance = new window.SpeechSynthesisUtterance(spokenText);
@@ -185,7 +216,13 @@
       const current = speech;
       // Clear first because some browsers fire an error during cancel().
       speech = null;
-      try { window.speechSynthesis.cancel(); } catch { /* Already stopped. */ }
+      if (current.type === 'remote') {
+        current.controller.abort();
+        current.audio?.pause();
+        if (current.url) URL.revokeObjectURL(current.url);
+      } else {
+        try { window.speechSynthesis.cancel(); } catch { /* Already stopped. */ }
+      }
       current.onFinish?.('stopped');
       return true;
     }

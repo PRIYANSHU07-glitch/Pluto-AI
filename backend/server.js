@@ -13,6 +13,7 @@ const { startScheduler } = require('./scheduler');
 const { createActivityRouter } = require('./activity');
 const { createSettingsRouter, readSettings } = require('./settings');
 const { createTranslationRouter, createTranslator } = require('./translation');
+const { createSpeechRouter } = require('./speech');
 
 function createApp({
   frontendRoot = path.resolve(__dirname, '..'),
@@ -43,7 +44,8 @@ function createApp({
 
   app.use('/api', sameOrigin);
   app.use('/api/auth', createAuthRouter(database));
-  app.use(['/api/tasks', '/api/reminders', '/api/agent', '/api/history', '/api/translate', '/api/settings', '/api/activity'], requireUser(database));
+  app.use(['/api/tasks', '/api/reminders', '/api/agent', '/api/history', '/api/translate', '/api/settings', '/api/activity', '/api/speech'], requireUser(database));
+  app.use('/api/speech', createSpeechRouter());
   app.use('/api/activity', createActivityRouter(database));
   app.use('/api/settings', createSettingsRouter(database));
   app.use('/api/translate', createTranslationRouter(translateText));

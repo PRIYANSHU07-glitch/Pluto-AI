@@ -156,11 +156,11 @@ test('settings load late voices, save a choice, and stop the preview', () => {
   const voices = [];
   const { P, utterances, events } = setup({ voices, document });
   document.listeners.DOMContentLoaded();
-  assert.equal(elements.voiceChoice.children.length, 1);
+  assert.equal(elements.voiceChoice.children.length, 2);
   voices.push({ name: 'Natural', lang: 'en-IN', voiceURI: 'natural', localService: true });
   events.voiceschanged();
   const choice = elements.voiceChoice;
-  choice.value = choice.children[1].value;
+  choice.value = choice.children[2].value;
   choice.fire('change');
   assert.equal(P.set().voiceName, choice.value);
   elements.previewVoice.fire('click');
